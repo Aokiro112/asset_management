@@ -1,0 +1,90 @@
+-- ========================================
+-- Asset Management System - Database Setup
+-- Class 12 IP Project
+-- ========================================
+
+-- Drop database if exists and create fresh
+DROP DATABASE IF EXISTS asset_management;
+CREATE DATABASE asset_management;
+USE asset_management;
+
+-- ========================================
+-- Table 1: clients
+-- Stores client/employee information
+-- ========================================
+CREATE TABLE clients (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(200) NOT NULL,
+    number VARCHAR(20) NOT NULL,
+    address VARCHAR(255),
+    category VARCHAR(100),
+    asset VARCHAR(255),
+    gmail VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- ========================================
+-- Table 2: assets
+-- Stores asset inventory details
+-- ========================================
+CREATE TABLE assets (
+    asset_id INT PRIMARY KEY AUTO_INCREMENT,
+    asset_name VARCHAR(200) NOT NULL,
+    asset_category VARCHAR(100) NOT NULL,
+    asset_value INT NOT NULL,
+    asset_status VARCHAR(50) DEFAULT 'Available'
+);
+
+-- ========================================
+-- Table 3: logs
+-- Tracks all asset assignment/return activities
+-- ========================================
+CREATE TABLE logs (
+    log_id INT PRIMARY KEY AUTO_INCREMENT,
+    client_id INT,
+    asset_id INT,
+    action VARCHAR(50),
+    action_date DATE,
+    FOREIGN KEY(client_id) REFERENCES clients(id) ON DELETE CASCADE,
+    FOREIGN KEY(asset_id) REFERENCES assets(asset_id) ON DELETE CASCADE
+);
+
+-- ========================================
+-- INSERT SAMPLE DATA - Clients
+-- ========================================
+INSERT INTO clients (name, number, address, category, asset, gmail) VALUES
+('Rajesh Kumar', '9876543210', '12 MG Road, Delhi', 'IT Department', 'Dell Laptop', 'rajesh.kumar@company.com'),
+('Priya Sharma', '9876543211', '45 Park Street, Mumbai', 'HR Department', 'HP Printer', 'priya.sharma@company.com'),
+('Amit Patel', '9876543212', '78 Ring Road, Ahmedabad', 'Finance Department', 'Dell Desktop', 'amit.patel@company.com'),
+('Sneha Reddy', '9876543213', '23 Lake View, Hyderabad', 'Marketing Department', 'MacBook Pro', 'sneha.reddy@company.com'),
+('Vikram Singh', '9876543214', '56 Mall Road, Jaipur', 'IT Department', 'Lenovo Laptop', 'vikram.singh@company.com'),
+('Meera Iyer', '9876543215', '89 Beach Road, Chennai', 'Operations', 'Canon Printer', 'meera.iyer@company.com'),
+('Arjun Mehta', '9876543216', '34 Station Road, Pune', 'Sales Department', 'HP Laptop', 'arjun.mehta@company.com'),
+('Kavita Desai', '9876543217', '67 Garden Street, Surat', 'HR Department', 'Epson Scanner', 'kavita.desai@company.com'),
+('Rohit Verma', '9876543218', '90 New Colony, Lucknow', 'IT Department', 'Dell Monitor', 'rohit.verma@company.com'),
+('Anjali Gupta', '9876543219', '12 Civil Lines, Kanpur', 'Finance Department', 'Asus Laptop', 'anjali.gupta@company.com');
+
+-- ========================================
+-- INSERT SAMPLE DATA - Assets
+-- ========================================
+INSERT INTO assets (asset_name, asset_category, asset_value, asset_status) VALUES
+('Dell Latitude 5520', 'Laptop', 55000, 'Assigned'),
+('HP LaserJet Pro', 'Printer', 18000, 'Assigned'),
+('Dell OptiPlex 7090', 'Desktop', 45000, 'Assigned'),
+('MacBook Pro M1', 'Laptop', 120000, 'Assigned'),
+('Lenovo ThinkPad E14', 'Laptop', 48000, 'Assigned'),
+('Canon PIXMA G3000', 'Printer', 15000, 'Assigned'),
+('HP Pavilion 15', 'Laptop', 52000, 'Assigned'),
+('Epson Scanner V600', 'Scanner', 22000, 'Assigned'),
+('Dell UltraSharp U2422H', 'Monitor', 18000, 'Assigned'),
+('Asus VivoBook 15', 'Laptop', 42000, 'Assigned'),
+('Logitech MX Master 3', 'Mouse', 8000, 'Available'),
+('Samsung 27" Monitor', 'Monitor', 20000, 'Available');
+
+-- ========================================
+-- INSERT SAMPLE DATA - Logs
+-- ========================================
+INSERT INTO logs (client_id, asset_id, action, action_date) VALUES
+(1, 1, 'Assigned', '2024-11-15'),
+(2, 2, 'Assigned', '2024-11-20'),
+(3, 3, 'Assigned', '2024-12-01');
